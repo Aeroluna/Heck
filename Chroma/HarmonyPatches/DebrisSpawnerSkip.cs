@@ -54,6 +54,7 @@ internal class DebrisSpawnerSkip : IAffinity, IDisposable
     public void Dispose()
     {
         InstanceTranspilers.DisposeDelegate(_noteDebrisCheck);
+        InstanceTranspilers.DisposeDelegate(_bombDebrisCheck);
     }
 
     // they couldve just passed NoteCutInfo and NoteController to SpawnDebris but i guess that would be too easy
