@@ -159,17 +159,20 @@ internal class DeserializerManager
 
         DataDeserializer[] deserializers = _customDataDeserializers.Where(n => n.Enabled).ToArray();
 
-        foreach (DataDeserializer deserializer in deserializers)
+        // Finish the early pass for every module before deserializing any of them.
+        object[] instances = new object[deserializers.Length];
+        for (int i = 0; i < deserializers.Length; i++)
         {
-            deserializer.Create(inputs);
+            instances[i] = deserializers[i].Create(inputs);
         }
 
         deserializedDatas = new HashSet<(object? Id, DeserializedData DeserializedData)>(deserializers.Length);
-        foreach (DataDeserializer deserializer in deserializers)
+        for (int i = 0; i < deserializers.Length; i++)
         {
-            _log.Trace($"Binding [{deserializer.Id}]");
+            string? id = deserializers[i].Id;
+            _log.Trace($"Binding [{id}]");
 
-            deserializedDatas.Add((deserializer.Id, deserializer.Deserialize()));
+            deserializedDatas.Add((id, DataDeserializer.Deserialize(instances[i])));
         }
 
         return;
