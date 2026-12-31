@@ -154,7 +154,7 @@ internal class SavedEnvironmentLoading : IAffinity, IDisposable
 #if !PRE_V1_37_1
     [AffinityTranspiler]
     [AffinityPatch(
-        typeof(BeatmapDataLoaderVersion3.BeatmapDataLoader),
+        typeof(BeatmapDataLoaderVersion2_6_0AndEarlier.BeatmapDataLoader),
         nameof(BeatmapDataLoaderVersion2_6_0AndEarlier.BeatmapDataLoader.GetBeatmapDataFromSaveData))]
     private IEnumerable<CodeInstruction> ChangeFilterPresetV2Transpiler(IEnumerable<CodeInstruction> instructions)
     {
